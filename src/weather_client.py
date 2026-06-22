@@ -26,7 +26,13 @@ def _parse_condition(data: dict) -> dict:
 
 
 def get_weather(city: str) -> dict:
-    """Fetch weather for a city. Returns a dict with temperature and description."""
+    """Fetch weather for a city. Returns a dict with temperature and description.
+
+    Raises:
+        ValueError: if city is empty or not a string.
+    """
+    if not isinstance(city, str) or not city.strip():
+        raise ValueError("city must be a non-empty string")
     response = requests.get(_build_url(city))          # ← no timeout, no retry
     response.raise_for_status()
     return {"city": city, **_parse_condition(response.json())}
