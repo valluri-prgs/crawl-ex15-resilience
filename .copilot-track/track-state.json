@@ -1,0 +1,25 @@
+{
+  "track": "crawl",
+  "version": "v2.3",
+  "repo": "crawl-ex15-resilience",
+  "practice_module": "src/weather_client.py",
+  "test_command": "python3 -m pytest tests/ -v",
+  "exercises": {
+    "ex0": { "status": "in-progress", "branch": "crawl/ex0-bootstrap", "pr": null },
+    "ex1": { "status": "not-started", "branch": null, "pr": null },
+    "ex2": { "status": "not-started", "branch": null, "pr": null },
+    "ex3": { "status": "not-started", "branch": null, "pr": null },
+    "ex4": { "status": "not-started", "branch": null, "pr": null },
+    "ex5": { "status": "not-started", "branch": null, "pr": null },
+    "ex6": { "status": "not-started", "branch": null, "pr": null },
+    "ex7": { "status": "not-started", "branch": null, "pr": null },
+    "ex8": { "status": "not-started", "branch": null, "pr": null },
+    "ex9": { "status": "not-started", "branch": null, "pr": null },
+    "ex10": { "status": "not-started", "branch": null, "pr": null },
+    "ex11": { "status": "not-started", "branch": null, "pr": null },
+    "ex12": { "status": "not-started", "branch": null, "pr": null },
+    "ex13": { "status": "not-started", "branch": null, "pr": null },
+    "ex14": { "status": "not-started", "branch": null, "pr": null },
+    "ex15": { "status": "done", "branch": "crawl/ex15-resilience-failure-tests", "pr": "https://github.com/valluri-prgs/crawl-ex15-resilience/pull/1" }
+  }
+}
