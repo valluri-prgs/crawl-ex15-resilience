@@ -62,3 +62,14 @@ def test_get_weather_temp_is_integer():
 
     assert isinstance(result["temp_c"], int)
     assert result["temp_c"] == 5
+
+
+# ---------------------------------------------------------------------------
+# Negative tests added in Ex5
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("bad_city", ["", "   ", None, 123])
+def test_get_weather_rejects_invalid_city(bad_city):
+    """get_weather raises ValueError for empty, blank, None, or non-string city."""
+    with pytest.raises(ValueError, match="non-empty string"):
+        get_weather(bad_city)
