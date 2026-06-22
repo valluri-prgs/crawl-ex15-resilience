@@ -5,10 +5,14 @@ A simple HTTP client that fetches current weather data.
 BEFORE state: no timeout, no retry, no error mapping — brittle under network failures.
 """
 
+import logging
+import time
 import requests
 
 BASE_URL = "https://wttr.in"
 _API_FORMAT = "j1"
+
+logger = logging.getLogger(__name__)
 
 
 def _build_url(city: str) -> str:
@@ -33,7 +37,15 @@ def get_weather(city: str) -> dict:
     """
     if not isinstance(city, str) or not city.strip():
         raise ValueError("city must be a non-empty string")
+
+    logger.debug("get_weather op=start city=%s", city)
+    t0 = time.monotonic()
     response = requests.get(_build_url(city))          # ← no timeout, no retry
+    elapsed_ms = (time.monotonic() - t0) * 1000
     response.raise_for_status()
-    return {"city": city, **_parse_condition(response.json())}
+    result = {"city": city, **_parse_condition(response.json())}
+    logger.info("get_weather op=success city=%s status=%d elapsed_ms=%.1f",
+                city, response.status_code, elapsed_ms)
+    return result
+
 
