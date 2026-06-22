@@ -8,17 +8,26 @@ BEFORE state: no timeout, no retry, no error mapping — brittle under network f
 import requests
 
 BASE_URL = "https://wttr.in"
+_API_FORMAT = "j1"
+
+
+def _build_url(city: str) -> str:
+    """Return the API URL for a given city."""
+    return f"{BASE_URL}/{city}?format={_API_FORMAT}"
+
+
+def _parse_condition(data: dict) -> dict:
+    """Extract temperature and description from the raw API response."""
+    current = data["current_condition"][0]
+    return {
+        "temp_c": int(current["temp_C"]),
+        "description": current["weatherDesc"][0]["value"],
+    }
 
 
 def get_weather(city: str) -> dict:
     """Fetch weather for a city. Returns a dict with temperature and description."""
-    url = f"{BASE_URL}/{city}?format=j1"
-    response = requests.get(url)          # ← no timeout, no retry
+    response = requests.get(_build_url(city))          # ← no timeout, no retry
     response.raise_for_status()
-    data = response.json()
-    current = data["current_condition"][0]
-    return {
-        "city": city,
-        "temp_c": int(current["temp_C"]),
-        "description": current["weatherDesc"][0]["value"],
-    }
+    return {"city": city, **_parse_condition(response.json())}
+
