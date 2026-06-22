@@ -6,11 +6,15 @@ BEFORE state: no timeout, no retry, no error mapping — brittle under network f
 """
 
 import logging
+import os
 import time
 import requests
 
 BASE_URL = "https://wttr.in"
 _API_FORMAT = "j1"
+
+# Feature flag: set WEATHER_VERBOSE_LOGGING=1 to emit DEBUG logs; off by default.
+_VERBOSE_LOGGING = os.environ.get("WEATHER_VERBOSE_LOGGING", "0") == "1"
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +42,8 @@ def get_weather(city: str) -> dict:
     if not isinstance(city, str) or not city.strip():
         raise ValueError("city must be a non-empty string")
 
-    logger.debug("get_weather op=start city=%s", city)
+    if _VERBOSE_LOGGING:
+        logger.debug("get_weather op=start city=%s", city)
     t0 = time.monotonic()
     response = requests.get(_build_url(city))          # ← no timeout, no retry
     elapsed_ms = (time.monotonic() - t0) * 1000
