@@ -6,7 +6,6 @@ Exercise 15 asks you to add 1-2 failure tests and a resilience improvement.
 """
 
 from unittest.mock import patch, MagicMock
-import requests
 import pytest
 import sys
 import os
