@@ -38,3 +38,27 @@ def test_get_weather_returns_expected_fields():
     assert result["city"] == "London"
     assert result["temp_c"] == 22
     assert result["description"] == "Partly cloudy"
+
+
+# ---------------------------------------------------------------------------
+# Deterministic test added in Ex2
+# ---------------------------------------------------------------------------
+
+def test_get_weather_temp_is_integer():
+    """temp_c must always be an int regardless of string format in the API response."""
+    mock_response = MagicMock()
+    mock_response.raise_for_status.return_value = None
+    mock_response.json.return_value = {
+        "current_condition": [
+            {
+                "temp_C": "5",
+                "weatherDesc": [{"value": "Clear"}],
+            }
+        ]
+    }
+
+    with patch("weather_client.requests.get", return_value=mock_response):
+        result = get_weather("Oslo")
+
+    assert isinstance(result["temp_c"], int)
+    assert result["temp_c"] == 5
