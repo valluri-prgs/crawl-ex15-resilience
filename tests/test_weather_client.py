@@ -38,3 +38,25 @@ def test_get_weather_returns_expected_fields():
     assert result["city"] == "London"
     assert result["temp_c"] == 22
     assert result["description"] == "Partly cloudy"
+
+
+# ---------------------------------------------------------------------------
+# Failure tests (Exercise 15)
+# ---------------------------------------------------------------------------
+
+def test_get_weather_raises_on_timeout():
+    """When the request times out, get_weather raises WeatherServiceError."""
+    from weather_client import WeatherServiceError
+
+    with patch("weather_client.requests.get", side_effect=requests.exceptions.Timeout):
+        with pytest.raises(WeatherServiceError, match="timed out"):
+            get_weather("London")
+
+
+def test_get_weather_raises_on_connection_error():
+    """When the service is unreachable, get_weather raises WeatherServiceError."""
+    from weather_client import WeatherServiceError
+
+    with patch("weather_client.requests.get", side_effect=requests.exceptions.ConnectionError):
+        with pytest.raises(WeatherServiceError, match="connect"):
+            get_weather("London")
